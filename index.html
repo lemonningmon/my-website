@@ -1,0 +1,806 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 12.0px 0.0px; font: 16.0px 'PingFang HK'; color: #e0e2ec; -webkit-text-stroke: #e0e2ec}
+    p.p2 {margin: 0.0px 0.0px 12.0px 0.0px; font: 16.0px 'PingFang HK'; color: #e0e2ec; -webkit-text-stroke: #e0e2ec; min-height: 22.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">文字編輯&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="zh-Hant"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Betty Ip 物理治療預約系統&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;💚&lt;/text&gt;&lt;/svg&gt;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin:0}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.fade-in{animation:fadeIn .3s ease forwards}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.scale-in{animation:scaleIn .3s ease forwards}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.pop-in{animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) forwards}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.pop-rotate{animation:popRotate .5s cubic-bezier(.175,.885,.32,1.275) forwards}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes popRotate{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-m{transition:transform .15s ease}.btn-m:hover{transform:scale(1.05)}.btn-m:active{transform:scale(.95)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-s{transition:transform .15s ease}.btn-s:hover{transform:scale(1.02)}.btn-s:active{transform:scale(.98)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.hover-lift{transition:transform .2s ease,box-shadow .2s ease}.hover-lift:hover{transform:translateY(-4px)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.cal-b{transition:transform .1s ease}.cal-b:hover:not(:disabled){transform:scale(1.1)}.cal-b:active:not(:disabled){transform:scale(.95)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.toggle-k{transition:transform .2s ease}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.bd-blur{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.del-1{animation-delay:.1s;opacity:0}.del-2{animation-delay:.2s;opacity:0}.del-3{animation-delay:.3s;opacity:0}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.del-4{animation-delay:.4s;opacity:0}.del-5{animation-delay:.5s;opacity:0}.del-6{animation-delay:.6s;opacity:0}.del-7{animation-delay:.7s;opacity:0}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js" crossorigin&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js" crossorigin&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone@7.24.0/babel.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</span></p>
+<p class="p1"><span class="s1">const{useState,useMemo,useCallback}=React;</span></p>
+<p class="p1"><span class="s1">const Ic=(c)=&gt;({size=16,className=""})=&gt;&lt;i className={`${c} ${className}`} style={{fontSize:`${size}px`,lineHeight:1}}/&gt;;</span></p>
+<p class="p1"><span class="s1">const CalendarI=Ic("far fa-calendar"),ClockI=Ic("far fa-clock"),UserI=Ic("fas fa-user"),PhoneI=Ic("fas fa-phone"),</span></p>
+<p class="p1"><span class="s1">FileTextI=Ic("far fa-file-lines"),ChevLeft=Ic("fas fa-chevron-left"),ChevRight=Ic("fas fa-chevron-right"),</span></p>
+<p class="p1"><span class="s1">LogOutI=Ic("fas fa-right-from-bracket"),CheckI=Ic("fas fa-check"),ShieldI=Ic("fas fa-shield-halved"),</span></p>
+<p class="p1"><span class="s1">TrashI=Ic("fas fa-trash-can"),PlusI=Ic("fas fa-plus"),EditI=Ic("fas fa-pen"),SettingsI=Ic("fas fa-gear"),</span></p>
+<p class="p1"><span class="s1">HelpI=Ic("far fa-circle-question"),XI=Ic("fas fa-xmark"),LockI=Ic("fas fa-lock"),SaveI=Ic("fas fa-floppy-disk"),</span></p>
+<p class="p1"><span class="s1">HeartI=Ic("fas fa-heart"),SparkI=Ic("fas fa-wand-magic-sparkles"),DownloadI=Ic("fas fa-download"),</span></p>
+<p class="p1"><span class="s1">UserPlusI=Ic("fas fa-user-plus"),UserCheckI=Ic("fas fa-user-check"),ChevDown=Ic("fas fa-chevron-down"),</span></p>
+<p class="p1"><span class="s1">MsgI=Ic("far fa-comment-dots"),CalCheckI=Ic("far fa-calendar-check"),BanI=Ic("fas fa-ban"),BellI=Ic("fas fa-bell"),</span></p>
+<p class="p1"><span class="s1">RefreshI=Ic("fas fa-rotate"),LinkI=Ic("fas fa-link"),UnlinkI=Ic("fas fa-link-slash"),</span></p>
+<p class="p1"><span class="s1">CloudI=Ic("fas fa-cloud"),</span></p>
+<p class="p1"><span class="s1">CloudOffI=Ic("fas fa-cloud-arrow-down"), /* 修正#4: 改用不同圖示區分已連接/未連接 */</span></p>
+<p class="p1"><span class="s1">EyeI=Ic("far fa-eye"),EyeOffI=Ic("far fa-eye-slash");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* 修正#5: 將 Deco 移出 App，避免每次 render 重建 component identity */</span></p>
+<p class="p1"><span class="s1">function Deco(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div className="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-30"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="absolute top-20 left-10 w-32 h-32 bg-blue-200 rounded-full blur-3xl"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="absolute top-40 right-16 w-24 h-24 bg-indigo-200 rounded-full blur-3xl"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="absolute bottom-32 left-1/3 w-40 h-40 bg-sky-100 rounded-full blur-3xl"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function App(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[view,setView]=useState('home');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[isLoggedIn,setIsLoggedIn]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[password,setPassword]=useState('admin');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[loginForm,setLoginForm]=useState({username:'',password:''});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[loginError,setLoginError]=useState('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[selectedDate,setSelectedDate]=useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[selectedSlot,setSelectedSlot]=useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[appointments,setAppointments]=useState({});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[blockedSlots,setBlockedSlots]=useState({});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[bookingForm,setBookingForm]=useState({name:'',phone:'',notes:'',isNewPatient:true});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[showConfirmModal,setShowConfirmModal]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[showSuccessModal,setShowSuccessModal]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[calendarMonth,setCalendarMonth]=useState(new Date());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[dashboardMonth,setDashboardMonth]=useState(new Date());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[dashboardDate,setDashboardDate]=useState(new Date());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[formError,setFormError]=useState('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[step,setStep]=useState(1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[deleteConfirm,setDeleteConfirm]=useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[adminTab,setAdminTab]=useState('schedule');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[faqItems,setFaqItems]=useState([</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:1,q:'物理治療適合什麼人？',a:'物理治療適合各年齡層，包括運動損傷、慢性疼痛、術後康復、姿勢問題等患者。歡迎與我們聯繫了解更多 ✨'},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:2,q:'首次預約需要準備什麼？',a:'請攜帶身份證明文件、醫生轉介信（如有）、以及過往的醫療報告。建議穿著寬鬆舒適的衣物 👕'},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:3,q:'每次治療需時多久？',a:'每節治療時間為60分鐘。首次評估可能需要較長時間，建議預留充裕時間 ⏰'},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{id:4,q:'如何取消或更改預約？',a:'請至少24小時前透過WhatsApp通知我們。未能如期出席而未提前通知，可能會收取費用 📱'},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[showFaqModal,setShowFaqModal]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[editingFaq,setEditingFaq]=useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[faqForm,setFaqForm]=useState({q:'',a:''});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[expandedFaq,setExpandedFaq]=useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[clinicSettings,setClinicSettings]=useState({phone:'85212345678',welcomeMsg:'歡迎預約 Betty Ip 物理治療服務 🌿\n讓我們一起守護您的健康！',startHour:9,endHour:22});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[editingSettings,setEditingSettings]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[settingsForm,setSettingsForm]=useState({...clinicSettings});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[showPasswordModal,setShowPasswordModal]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[passwordForm,setPasswordForm]=useState({current:'',newPw:'',confirm:''});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[passwordError,setPasswordError]=useState('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[passwordSuccess,setPasswordSuccess]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[blockedDays,setBlockedDays]=useState({});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[notice,setNotice]=useState('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[editingNotice,setEditingNotice]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[noticeForm,setNoticeForm]=useState('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[editApptModal,setEditApptModal]=useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[editApptForm,setEditApptForm]=useState({notes:''});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[outlookConnected,setOutlookConnected]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[outlookSyncing,setOutlookSyncing]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[outlookLastSync,setOutlookLastSync]=useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[outlookAutoSync,setOutlookAutoSync]=useState(true);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[outlookSyncInterval,setOutlookSyncInterval]=useState(15);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[outlookEvents,setOutlookEvents]=useState({});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[showOutlookModal,setShowOutlookModal]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[outlookConnecting,setOutlookConnecting]=useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[showOutlookDetailModal,setShowOutlookDetailModal]=useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[outlookPushEnabled,setOutlookPushEnabled]=useState(true);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* 修正#3: 新增 state 儲存 WhatsApp 連結，避免 popup 被攔截 */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const[waLinks,setWaLinks]=useState({customer:'',admin:''});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const timeSlots=useMemo(()=&gt;{const s=[];for(let h=clinicSettings.startHour;h&lt;clinicSettings.endHour;h++){s.push(`${h.toString().padStart(2,'0')}:00`);s.push(`${h.toString().padStart(2,'0')}:30`);}return s;},[clinicSettings.startHour,clinicSettings.endHour]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const monthNames=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const fdk=d=&gt;{if(!d)return '';return `${d.getFullYear()}-${(d.getMonth()+1).toString().padStart(2,'0')}-${d.getDate().toString().padStart(2,'0')}`;};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const fdd=dk=&gt;{if(!dk)return '';const[y,m,d]=dk.split('-');const dt=new Date(y,m-1,d);const wd=['日','一','二','三','四','五','六'];return `${y}年${parseInt(m)}月${parseInt(d)}日（星期${wd[dt.getDay()]}）`;};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const ft12=sl=&gt;{if(!sl)return '';const[h,m]=sl.split(':').map(Number);const p=h&gt;=12?'下午':'上午';const h12=h&gt;12?h-12:h===0?12:h;return `${p} ${h12}:${m.toString().padStart(2,'0')}`;};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const isBk=(dk,sl)=&gt;appointments[dk]?.[sl];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const isOE=(dk,sl)=&gt;outlookEvents[dk]?.[sl];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const isBl=(dk,sl)=&gt;blockedSlots[dk]?.[sl]||blockedDays[dk];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const isAv=(dk,sl)=&gt;!isBk(dk,sl)&amp;&amp;!isBl(dk,sl)&amp;&amp;!isOE(dk,sl);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const isPS=(dk,sl)=&gt;{const now=new Date();const[y,mo,d]=dk.split('-').map(Number);const[h,mi]=sl.split(':').map(Number);return new Date(y,mo-1,d,h,mi)&lt;=now;};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const ts=new Date();ts.setHours(0,0,0,0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const isPD=d=&gt;{if(!d)return true;const c=new Date(d);c.setHours(0,0,0,0);return c&lt;ts;};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const isSD=(a,b)=&gt;{if(!a||!b)return false;return a.getDate()===b.getDate()&amp;&amp;a.getMonth()===b.getMonth()&amp;&amp;a.getFullYear()===b.getFullYear();};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const gCD=md=&gt;{const y=md.getFullYear(),m=md.getMonth();const f=new Date(y,m,1),l=new Date(y,m+1,0);const days=[];for(let i=0;i&lt;f.getDay();i++)days.push(null);for(let d=1;d&lt;=l.getDate();d++)days.push(new Date(y,m,d));return days;};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const gAC=d=&gt;{const dk=fdk(d);if(blockedDays[dk])return 0;return timeSlots.filter(sl=&gt;isAv(dk,sl)&amp;&amp;!isPS(dk,sl)).length;};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const connectOutlook=()=&gt;{setOutlookConnecting(true);setTimeout(()=&gt;{setOutlookConnecting(false);setOutlookConnected(true);simSync();},2500);};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const disconnectOutlook=()=&gt;{setOutlookConnected(false);setOutlookEvents({});setOutlookLastSync(null);};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const simSync=useCallback(()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setOutlookSyncing(true);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setTimeout(()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const today=new Date();const se={};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>for(let i=0;i&lt;14;i++){const d=new Date(today);d.setDate(d.getDate()+i);const dk=fdk(d);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(Math.random()&gt;.5){const n=Math.floor(Math.random()*3)+1;se[dk]={};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>for(let j=0;j&lt;n;j++){const h=Math.floor(Math.random()*(clinicSettings.endHour-clinicSettings.startHour))+clinicSettings.startHour;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const m=Math.random()&gt;.5?'00':'30';const slot=`${h.toString().padStart(2,'0')}:${m}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(!appointments[dk]?.[slot]&amp;&amp;!blockedSlots[dk]?.[slot])se[dk][slot]={title:`Outlook 行程 #${Math.floor(Math.random()*900)+100}`,source:'outlook',category:['會議','私人行程','其他事務','外出','培訓'][Math.floor(Math.random()*5)],syncedAt:new Date().toISOString()};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setOutlookEvents(p=&gt;{const mg={...p};Object.keys(se).forEach(dk=&gt;{mg[dk]={...(mg[dk]||{}),...se[dk]};});return mg;});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setOutlookSyncing(false);setOutlookLastSync(new Date());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},2000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},[clinicSettings,appointments,blockedSlots]);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* 修正#1: 加入內層 shallow copy，避免直接修改原始 state */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const removeOE=(dk,sl)=&gt;{setOutlookEvents(p=&gt;{const c={...p};if(c[dk]){c[dk]={...c[dk]};delete c[dk][sl];if(!Object.keys(c[dk]).length)delete c[dk];}return c;});};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const handleLogin=()=&gt;{if(loginForm.username==='admin'&amp;&amp;loginForm.password===password){setIsLoggedIn(true);setView('dashboard');setLoginError('');setLoginForm({username:'',password:''});}else setLoginError('帳號或密碼錯誤');};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const handleLogout=()=&gt;{setIsLoggedIn(false);setView('home');setAdminTab('schedule');};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const handleSelectDate=d=&gt;{if(isPD(d)||blockedDays[fdk(d)])return;setSelectedDate(d);setSelectedSlot(null);setStep(2);};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const handleSelectSlot=sl=&gt;{const dk=fdk(selectedDate);if(!isAv(dk,sl)||isPS(dk,sl))return;setSelectedSlot(sl);setStep(3);};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const handleBookingSubmit=()=&gt;{if(!bookingForm.name.trim()||!bookingForm.phone.trim()){setFormError('請填寫姓名及電話號碼 😊');return;}setFormError('');setShowConfirmModal(true);};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* 修正#2: ICS 結束時間由 30 分鐘改為 60 分鐘 */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const genICS=(dk,sl,summary)=&gt;{const[y,mo,d]=dk.split('-').map(Number);const[h,mi]=sl.split(':').map(Number);const st=new Date(Date.UTC(y,mo-1,d,h-8,mi));const en=new Date(st.getTime()+60*60000);const f=dt=&gt;dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BettyIpPhysio//EN\r\nBEGIN:VEVENT\r\nDTSTART:${f(st)}\r\nDTEND:${f(en)}\r\nSUMMARY:${summary}\r\nDESCRIPTION:Betty Ip 物理治療預約\r\nSTATUS:CONFIRMED\r\nEND:VEVENT\r\nEND:VCALENDAR`;};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const dlICS=(dk,sl,summary)=&gt;{try{const ics=genICS(dk,sl,summary);const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='appointment.ics';a.click();URL.revokeObjectURL(url);}catch(e){}};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* 修正#2: dlDayICS 內同樣由 30 分鐘改為 60 分鐘 */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const dlDayICS=dk=&gt;{const da=appointments[dk]||{};const slots=Object.keys(da);if(!slots.length)return;let ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BettyIpPhysio//EN\r\n`;slots.forEach(sl=&gt;{const[y,mo,d]=dk.split('-').map(Number);const[h,mi]=sl.split(':').map(Number);const st=new Date(Date.UTC(y,mo-1,d,h-8,mi));const en=new Date(st.getTime()+60*60000);const f=dt=&gt;dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');ics+=`BEGIN:VEVENT\r\nDTSTART:${f(st)}\r\nDTEND:${f(en)}\r\nSUMMARY:已有預約\r\nDESCRIPTION:Betty Ip 物理治療\r\nSTATUS:CONFIRMED\r\nEND:VEVENT\r\n`;});ics+=`END:VCALENDAR`;try{const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`schedule-${dk}.ics`;a.click();URL.revokeObjectURL(url);}catch(e){}};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* 修正#3: 唔再用 setTimeout + window.open，改為儲存連結喺 success modal 顯示 */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const confirmBooking=()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const dk=fdk(selectedDate);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setAppointments(p=&gt;({...p,[dk]:{...p[dk],[selectedSlot]:{name:bookingForm.name,phone:bookingForm.phone,notes:bookingForm.notes,isNewPatient:bookingForm.isNewPatient,bookedAt:new Date().toISOString()}}}));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setShowConfirmModal(false);setShowSuccessModal(true);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const dd=fdd(dk),td=ft12(selectedSlot),np=bookingForm.isNewPatient?'新症':'覆診';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const cm=encodeURIComponent(`您好 ${bookingForm.name} 🌸\n\n✅ 您已成功預約 Betty Ip 物理治療\n📅 日期：${dd}\n⏰ 時間：${td}\n🏥 類型：${np}\n\n如需更改或取消預約，請與我們聯繫。\n祝您健康！💪`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const em=encodeURIComponent(`📋 新預約通知\n\n👤 客人：${bookingForm.name}\n📞 電話：${bookingForm.phone}\n📅 日期：${dd}\n⏰ 時間：${td}\n🏥 類型：${np}\n📝 備註：${bookingForm.notes||'無'}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const cp=bookingForm.phone.replace(/[^0-9]/g,'');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setWaLinks({customer:`https://wa.me/${cp}?text=${cm}`,admin:`https://wa.me/${clinicSettings.phone}?text=${em}`});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>dlICS(dk,selectedSlot,'已有預約');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const resetBooking=()=&gt;{setSelectedDate(null);setSelectedSlot(null);setBookingForm({name:'',phone:'',notes:'',isNewPatient:true});setFormError('');setStep(1);setShowSuccessModal(false);setWaLinks({customer:'',admin:''});setView('home');};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const toggleBlock=(dk,sl)=&gt;{if(isBk(dk,sl))return;setBlockedSlots(p=&gt;{const ds={...(p[dk]||{})};if(ds[sl])delete ds[sl];else ds[sl]=true;return{...p,[dk]:ds};});};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const toggleBlockDay=dk=&gt;{setBlockedDays(p=&gt;{const n={...p};if(n[dk])delete n[dk];else n[dk]=true;return n;});};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const cancelAppt=(dk,sl)=&gt;{setAppointments(p=&gt;{const da={...p[dk]};delete da[sl];return{...p,[dk]:da};});setDeleteConfirm(null);};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const blockMorning=dk=&gt;{timeSlots.forEach(sl=&gt;{const h=parseInt(sl);if(h&lt;12&amp;&amp;!isBk(dk,sl))setBlockedSlots(p=&gt;({...p,[dk]:{...(p[dk]||{}),[sl]:true}}));});};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const blockAfternoon=dk=&gt;{timeSlots.forEach(sl=&gt;{const h=parseInt(sl);if(h&gt;=12&amp;&amp;!isBk(dk,sl))setBlockedSlots(p=&gt;({...p,[dk]:{...(p[dk]||{}),[sl]:true}}));});};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const unblockAll=dk=&gt;{setBlockedSlots(p=&gt;({...p,[dk]:{}}));setBlockedDays(p=&gt;{const n={...p};delete n[dk];return n;});};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const handlePwChange=()=&gt;{if(passwordForm.current!==password){setPasswordError('原密碼不正確 🔒');return;}if(passwordForm.newPw.length&lt;4){setPasswordError('新密碼至少需要4個字元');return;}if(passwordForm.newPw!==passwordForm.confirm){setPasswordError('兩次輸入的新密碼不一致');return;}setPassword(passwordForm.newPw);setPasswordError('');setPasswordSuccess(true);setTimeout(()=&gt;{setShowPasswordModal(false);setPasswordSuccess(false);setPasswordForm({current:'',newPw:'',confirm:''});},1500);};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const saveFaq=()=&gt;{if(!faqForm.q.trim()||!faqForm.a.trim())return;if(editingFaq)setFaqItems(p=&gt;p.map(f=&gt;f.id===editingFaq.id?{...f,...faqForm}:f));else setFaqItems(p=&gt;[...p,{id:Date.now(),...faqForm}]);setShowFaqModal(false);setEditingFaq(null);setFaqForm({q:'',a:''});};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const saveApptEdit=()=&gt;{if(!editApptModal)return;const{dk,sl}=editApptModal;setAppointments(p=&gt;({...p,[dk]:{...p[dk],[sl]:{...p[dk][sl],notes:editApptForm.notes}}}));setEditApptModal(null);};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const saveSettings=()=&gt;{setClinicSettings({...settingsForm});setEditingSettings(false);};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const totalOE=useMemo(()=&gt;{let c=0;Object.values(outlookEvents).forEach(d=&gt;{c+=Object.keys(d).length;});return c;},[outlookEvents]);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const renderCal=(md,setMd,onSelect,selVal,showAvail)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const days=gCD(md);const wd=['日','一','二','三','四','五','六'];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="flex items-center justify-between mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button onClick={()=&gt;setMd(new Date(md.getFullYear(),md.getMonth()-1,1))} className="p-2 hover:bg-blue-50 rounded-xl transition"&gt;&lt;ChevLeft size={18} className="text-gray-400"/&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h3 className="font-semibold text-gray-600 tracking-wide text-sm"&gt;{md.getFullYear()}年 {monthNames[md.getMonth()]}&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button onClick={()=&gt;setMd(new Date(md.getFullYear(),md.getMonth()+1,1))} className="p-2 hover:bg-blue-50 rounded-xl transition"&gt;&lt;ChevRight size={18} className="text-gray-400"/&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="grid grid-cols-7 gap-1 mb-1"&gt;{wd.map(w=&gt;&lt;div key={w} className="text-center text-xs text-gray-300 py-1"&gt;{w}&lt;/div&gt;)}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="grid grid-cols-7 gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{days.map((d,i)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(!d)return &lt;div key={`e${i}`}/&gt;;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const past=isPD(d),sel=isSD(d,selVal),td=isSD(d,new Date());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const bd=blockedDays[fdk(d)];const av=showAvail?gAC(d):0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button key={i} onClick={()=&gt;!past&amp;&amp;!bd&amp;&amp;onSelect(d)} disabled={past||bd}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>className={`cal-b relative p-1 rounded-xl text-sm transition min-h-10</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>${past||bd?'text-gray-200 cursor-not-allowed':'hover:bg-blue-50 cursor-pointer'}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>${sel?'bg-gradient-to-br from-blue-500 to-indigo-500 text-white shadow-md shadow-blue-200':''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>${td&amp;&amp;!sel?'bg-blue-50 text-blue-600 font-bold ring-2 ring-blue-200':''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>${bd&amp;&amp;!past?'bg-red-50 text-red-200':''}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{d.getDate()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{showAvail&amp;&amp;!past&amp;&amp;!sel&amp;&amp;!bd&amp;&amp;&lt;div className={`text-xs leading-none mt-0.5 ${av&gt;0?'text-emerald-400':'text-red-300'}`}&gt;{av&gt;0?`${av}格`:'滿'}&lt;/div&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{bd&amp;&amp;!past&amp;&amp;&lt;div className="text-xs text-red-300"&gt;休息&lt;/div&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>})}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const renderHeader=()=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;header className="bg-white bg-opacity-90 bd-blur border-b border-gray-100 sticky top-0 z-40"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="flex items-center gap-3 cursor-pointer btn-s" onClick={resetBooking}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-400 via-blue-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;HeartI size={18} className="text-white"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h1 className="text-sm font-bold text-gray-700 leading-tight"&gt;Betty Ip 物理治療預約&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-xs text-gray-300 tracking-wider"&gt;PHYSIOTHERAPY BOOKING ✨&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="flex items-center gap-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button onClick={()=&gt;setView('faq')} className="text-xs text-gray-400 hover:text-blue-600 px-2 py-2 rounded-lg hover:bg-blue-50 transition flex items-center gap-1"&gt;&lt;HelpI size={14}/&gt;常見問題&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{isLoggedIn?(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={()=&gt;{setView('dashboard');setAdminTab('schedule');}} className="text-xs text-blue-600 hover:text-blue-800 px-2 py-2 rounded-lg hover:bg-blue-50 transition"&gt;管理面板&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={handleLogout} className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600 px-2 py-2 rounded-lg hover:bg-gray-50 transition"&gt;&lt;LogOutI size={13}/&gt;登出&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>):(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onClick={()=&gt;setView('login')} className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600 px-2 py-2 rounded-lg hover:bg-gray-50 transition"&gt;&lt;ShieldI size={13}/&gt;管理員&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const renderHome=()=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div className="fade-in max-w-4xl mx-auto px-4 py-10 text-center relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="pop-in del-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="w-20 h-20 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-blue-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;HeartI size={36} className="text-white"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 className="fade-in del-2 text-2xl sm:text-3xl font-bold text-gray-700 mb-2"&gt;Betty Ip 物理治療預約 🌿&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p className="fade-in del-3 text-gray-400 mb-2 text-sm whitespace-pre-line"&gt;{clinicSettings.welcomeMsg}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{notice&amp;&amp;&lt;div className="fade-in inline-flex items-center gap-2 bg-amber-50 text-amber-700 text-xs px-4 py-2 rounded-full mb-6 border border-amber-200"&gt;&lt;BellI size={13}/&gt;{notice}&lt;/div&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="fade-in del-4 mt-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button onClick={()=&gt;{setView('booking');setStep(1);}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>className="btn-m bg-gradient-to-r from-blue-500 to-indigo-500 text-white py-4 px-14 rounded-2xl hover:shadow-xl hover:shadow-blue-200 transition shadow-lg shadow-blue-100 inline-flex items-center gap-2 text-base font-semibold"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;SparkI size={20}/&gt; 立即預約</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-lg mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{[{icon:&lt;ClockI size={22} className="text-blue-500"/&gt;,t:'營業時間',d:`上午 ${clinicSettings.startHour}:00 - 下午 ${clinicSettings.endHour&gt;12?clinicSettings.endHour-12:clinicSettings.endHour}:00`,e:'🕐'},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{icon:&lt;CalendarI size={22} className="text-indigo-500"/&gt;,t:'預約時段',d:'每節 60 分鐘',e:'📅'},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{icon:&lt;MsgI size={22} className="text-sky-500"/&gt;,t:'即時確認',d:'WhatsApp 自動通知',e:'💬'}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>].map((c,i)=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div key={i} className={`fade-in del-${5+i} hover-lift p-5 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="text-2xl mb-2"&gt;{c.e}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 className="font-semibold text-gray-600 text-sm mb-1"&gt;{c.t}&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-xs text-gray-400"&gt;{c.d}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const renderLogin=()=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div className="fade-in max-w-sm mx-auto px-4 py-12 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="bg-white rounded-3xl border border-gray-100 shadow-xl p-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="text-center mb-7"&gt;&lt;div className="text-4xl mb-3"&gt;🔐&lt;/div&gt;&lt;h2 className="text-lg font-bold text-gray-700"&gt;管理員登入&lt;/h2&gt;&lt;p className="text-xs text-gray-400 mt-1"&gt;請輸入帳號及密碼&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;帳號&lt;/label&gt;&lt;input type="text" value={loginForm.username} onChange={e=&gt;setLoginForm(p=&gt;({...p,username:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition" placeholder="請輸入帳號"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;密碼&lt;/label&gt;&lt;input type="password" value={loginForm.password} onChange={e=&gt;setLoginForm(p=&gt;({...p,password:e.target.value}))} onKeyDown={e=&gt;e.key==='Enter'&amp;&amp;handleLogin()} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition" placeholder="請輸入密碼"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{loginError&amp;&amp;&lt;p className="text-red-500 text-xs text-center"&gt;{loginError}&lt;/p&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button onClick={handleLogin} className="btn-s w-full bg-gradient-to-r from-blue-500 to-indigo-500 text-white py-2.5 rounded-xl font-medium text-sm shadow-lg shadow-blue-200"&gt;登入&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const renderFaqPage=()=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div className="fade-in max-w-2xl mx-auto px-4 py-10 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="text-center mb-8"&gt;&lt;div className="text-4xl mb-3"&gt;💡&lt;/div&gt;&lt;h2 className="text-xl font-bold text-gray-700"&gt;常見問題&lt;/h2&gt;&lt;p className="text-xs text-gray-400 mt-1"&gt;如有其他疑問歡迎隨時與我們聯繫&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="space-y-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{faqItems.map(f=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div key={f.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onClick={()=&gt;setExpandedFaq(expandedFaq===f.id?null:f.id)} className="w-full text-left p-5 flex items-center justify-between hover:bg-blue-50 transition"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="font-medium text-sm text-gray-700 pr-4"&gt;{f.q}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className={`inline-block transition-transform duration-200 shrink-0 ${expandedFaq===f.id?'rotate-180':''}`}&gt;&lt;ChevDown size={16} className="text-gray-400"/&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{expandedFaq===f.id&amp;&amp;&lt;div className="px-5 pb-5 text-sm text-gray-500 leading-relaxed border-t border-gray-50 pt-3 fade-in"&gt;{f.a}&lt;/div&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{faqItems.length===0&amp;&amp;&lt;p className="text-center text-gray-300 text-sm py-8"&gt;暫無常見問題 📭&lt;/p&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="text-center mt-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button onClick={()=&gt;{setView('booking');setStep(1);}} className="btn-m bg-gradient-to-r from-blue-500 to-indigo-500 text-white py-3 px-10 rounded-2xl font-medium text-sm shadow-lg shadow-blue-200 inline-flex items-center gap-2"&gt;&lt;SparkI size={16}/&gt; 立即預約&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const renderBooking=()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const dk=selectedDate?fdk(selectedDate):'';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="fade-in max-w-xl mx-auto px-4 py-8 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="flex items-center justify-center gap-2 mb-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{[{n:1,l:'日期'},{n:2,l:'時間'},{n:3,l:'資料'}].map((s,i)=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;React.Fragment key={s.n}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition ${step&gt;=s.n?'bg-gradient-to-br from-blue-500 to-indigo-500 text-white shadow-md shadow-blue-200':'bg-gray-100 text-gray-300'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{step&gt;s.n?&lt;CheckI size={14}/&gt;:s.n}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{i&lt;2&amp;&amp;&lt;div className={`w-8 h-0.5 rounded-full ${step&gt;s.n?'bg-blue-400':'bg-gray-100'}`}/&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/React.Fragment&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="flex justify-center gap-8 mb-6 text-xs text-gray-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span className={step===1?'text-blue-600 font-semibold':''}&gt;選擇日期&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span className={step===2?'text-blue-600 font-semibold':''}&gt;選擇時間&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span className={step===3?'text-blue-600 font-semibold':''}&gt;填寫資料&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{step===1&amp;&amp;&lt;div className="fade-in"&gt;{renderCal(calendarMonth,setCalendarMonth,handleSelectDate,selectedDate,true)}&lt;/div&gt;}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{step===2&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="fade-in"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onClick={()=&gt;{setStep(1);setSelectedSlot(null);}} className="text-blue-500 hover:text-blue-700 text-xs flex items-center gap-0.5 mb-4"&gt;&lt;ChevLeft size={14}/&gt;返回&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3 className="font-semibold text-gray-700 text-sm mb-1"&gt;選擇時間 ⏰&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;p className="text-xs text-gray-400 mb-4"&gt;{fdd(dk)}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="grid grid-cols-3 sm:grid-cols-4 gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{timeSlots.map(sl=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>const bk=isBk(dk,sl),bl=isBl(dk,sl),ps=isPS(dk,sl),oe=isOE(dk,sl);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>const av=!bk&amp;&amp;!bl&amp;&amp;!ps&amp;&amp;!oe;const sel=selectedSlot===sl;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>const uLabel=bk?'已有預約':oe?'已有預約':bl?'不可用':null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>return(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button key={sl} onClick={()=&gt;av&amp;&amp;handleSelectSlot(sl)} disabled={!av}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>className={`btn-m py-2.5 px-1 rounded-xl text-xs font-medium transition border</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>${sel?'bg-gradient-to-br from-blue-500 to-indigo-500 text-white border-transparent shadow-md shadow-blue-200':''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>${av&amp;&amp;!sel?'border-gray-200 text-gray-600 hover:border-blue-300 hover:bg-blue-50':''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>${(bk||oe)?'bg-pink-50 text-pink-300 border-pink-100 cursor-not-allowed':''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>${bl&amp;&amp;!bk&amp;&amp;!oe?'bg-gray-50 text-gray-300 border-gray-100 cursor-not-allowed':''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>${ps&amp;&amp;!bk&amp;&amp;!bl&amp;&amp;!oe?'bg-gray-50 text-gray-200 border-gray-50 cursor-not-allowed':''}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{ft12(sl)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{uLabel&amp;&amp;&lt;span className="block text-xs mt-0.5"&gt;{uLabel}&lt;/span&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>})}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex flex-wrap items-center gap-4 mt-4 text-xs text-gray-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="flex items-center gap-1"&gt;&lt;div className="w-3 h-3 rounded border border-gray-200"/&gt;可預約&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="flex items-center gap-1"&gt;&lt;div className="w-3 h-3 rounded bg-pink-50 border border-pink-100"/&gt;已有預約&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="flex items-center gap-1"&gt;&lt;div className="w-3 h-3 rounded bg-gray-50 border border-gray-100"/&gt;不可用&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{step===3&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="fade-in"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onClick={()=&gt;setStep(2)} className="text-blue-500 hover:text-blue-700 text-xs flex items-center gap-0.5 mb-4"&gt;&lt;ChevLeft size={14}/&gt;返回&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3 className="font-semibold text-gray-700 text-sm mb-2"&gt;填寫預約資料 📋&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-3 mb-5 flex flex-wrap items-center gap-4 text-xs text-blue-600"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span className="flex items-center gap-1"&gt;&lt;CalendarI size={13}/&gt;{fdd(dk)}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span className="flex items-center gap-1"&gt;&lt;ClockI size={13}/&gt;{ft12(selectedSlot)}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;label className="text-xs text-gray-500 mb-2 block font-medium"&gt;就診類型&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onClick={()=&gt;setBookingForm(p=&gt;({...p,isNewPatient:true}))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>className={`btn-s flex-1 py-3 px-4 rounded-xl border-2 transition flex items-center justify-center gap-2 text-sm ${bookingForm.isNewPatient?'border-blue-400 bg-blue-50 text-blue-700 shadow-sm':'border-gray-200 text-gray-500 hover:border-gray-300'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;UserPlusI size={16}/&gt; 新症</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onClick={()=&gt;setBookingForm(p=&gt;({...p,isNewPatient:false}))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>className={`btn-s flex-1 py-3 px-4 rounded-xl border-2 transition flex items-center justify-center gap-2 text-sm ${!bookingForm.isNewPatient?'border-indigo-400 bg-indigo-50 text-indigo-700 shadow-sm':'border-gray-200 text-gray-500 hover:border-gray-300'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;UserCheckI size={16}/&gt; 覆診</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;label className="text-xs text-gray-500 mb-1 flex items-center gap-1"&gt;&lt;UserI size={13}/&gt;姓名 &lt;span className="text-red-400"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;input type="text" value={bookingForm.name} onChange={e=&gt;setBookingForm(p=&gt;({...p,name:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition" placeholder="請輸入您的姓名"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;label className="text-xs text-gray-500 mb-1 flex items-center gap-1"&gt;&lt;PhoneI size={13}/&gt;電話號碼（含區碼）&lt;span className="text-red-400"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;input type="tel" value={bookingForm.phone} onChange={e=&gt;setBookingForm(p=&gt;({...p,phone:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition" placeholder="例：85298765432"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;label className="text-xs text-gray-500 mb-1 flex items-center gap-1"&gt;&lt;FileTextI size={13}/&gt;備註&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;textarea value={bookingForm.notes} onChange={e=&gt;setBookingForm(p=&gt;({...p,notes:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition resize-none" rows={3} placeholder="如有特別需要請在此說明 💬"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{formError&amp;&amp;&lt;p className="text-red-500 text-xs"&gt;{formError}&lt;/p&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onClick={handleBookingSubmit} className="btn-s w-full bg-gradient-to-r from-blue-500 to-indigo-500 text-white py-3 rounded-xl font-medium text-sm shadow-lg shadow-blue-200"&gt;確認預約 ✨&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const renderDashboard=()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const dk=fdk(dashboardDate);const da=appointments[dk]||{};const oe=outlookEvents[dk]||{};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const bookedCount=Object.keys(da).length;const outlookCount=Object.keys(oe).length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const tabs=[{id:'schedule',icon:&lt;CalCheckI size={14}/&gt;,l:'預約管理'},{id:'outlook',icon:&lt;CloudI size={14}/&gt;,l:'Outlook 同步'},{id:'faq',icon:&lt;HelpI size={14}/&gt;,l:'常見問題'},{id:'settings',icon:&lt;SettingsI size={14}/&gt;,l:'系統設定'}];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="fade-in max-w-5xl mx-auto px-4 py-6 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="flex items-center justify-between mb-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-lg font-bold text-gray-700 flex items-center gap-2"&gt;🛠️ 管理面板&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{outlookConnected&amp;&amp;&lt;div className="flex items-center gap-1.5 text-xs text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200"&gt;&lt;CloudI size={12}/&gt; Outlook 已連接{outlookSyncing&amp;&amp;&lt;RefreshI size={11} className="animate-spin"/&gt;}&lt;/div&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="flex gap-1 mb-5 bg-white rounded-2xl p-1.5 border border-gray-100 shadow-sm overflow-x-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{tabs.map(t=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button key={t.id} onClick={()=&gt;setAdminTab(t.id)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-medium transition whitespace-nowrap px-2 ${adminTab===t.id?'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-md':'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{t.icon}{t.l}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{adminTab==='schedule'&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="grid grid-cols-1 lg:grid-cols-3 gap-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="lg:col-span-1 space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{renderCal(dashboardMonth,setDashboardMonth,d=&gt;setDashboardDate(d),dashboardDate,false)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h4 className="text-xs font-semibold text-gray-500 mb-2"&gt;⚡ 快速操作&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onClick={()=&gt;toggleBlockDay(dk)} className={`w-full text-left text-xs px-3 py-2 rounded-xl transition flex items-center gap-2 ${blockedDays[dk]?'bg-emerald-50 text-emerald-600 hover:bg-emerald-100':'bg-red-50 text-red-500 hover:bg-red-100'}`}&gt;&lt;BanI size={13}/&gt;{blockedDays[dk]?'取消全日休息':'設為全日休息'}&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onClick={()=&gt;blockMorning(dk)} className="w-full text-left text-xs px-3 py-2 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-100 transition flex items-center gap-2"&gt;&lt;ClockI size={13}/&gt;封鎖上午時段&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onClick={()=&gt;blockAfternoon(dk)} className="w-full text-left text-xs px-3 py-2 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-100 transition flex items-center gap-2"&gt;&lt;ClockI size={13}/&gt;封鎖下午時段&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onClick={()=&gt;unblockAll(dk)} className="w-full text-left text-xs px-3 py-2 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 transition flex items-center gap-2"&gt;&lt;CheckI size={13}/&gt;解除所有封鎖&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{bookedCount&gt;0&amp;&amp;&lt;button onClick={()=&gt;dlDayICS(dk)} className="w-full text-left text-xs px-3 py-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition flex items-center gap-2"&gt;&lt;DownloadI size={13}/&gt;匯出至 Outlook (.ics)&lt;/button&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="lg:col-span-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="flex items-center justify-between mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div&gt;&lt;h3 className="font-semibold text-gray-700 text-sm"&gt;{fdd(dk)}&lt;/h3&gt;&lt;p className="text-xs text-gray-400 mt-0.5"&gt;{bookedCount} 個預約{outlookCount&gt;0&amp;&amp;` · ${outlookCount} 個 Outlook 行程`}{blockedDays[dk]?' · 🔴 全日休息':''}&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex items-center gap-2 text-xs"&gt;&lt;span className="bg-blue-50 text-blue-600 px-2 py-1 rounded-full"&gt;{bookedCount} 預約&lt;/span&gt;{outlookCount&gt;0&amp;&amp;&lt;span className="bg-violet-50 text-violet-600 px-2 py-1 rounded-full"&gt;{outlookCount} Outlook&lt;/span&gt;}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-1.5 max-h-96 overflow-y-auto pr-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>{timeSlots.map(sl=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const bk=da[sl],bl=isBl(dk,sl),ps=isPS(dk,sl),olEvt=oe[sl];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>return(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div key={sl} className={`flex items-center justify-between p-2.5 rounded-xl border text-xs transition ${bk?'bg-blue-50 border-blue-200':olEvt?'bg-violet-50 border-violet-200':bl?'bg-gray-50 border-gray-100':'border-gray-100 hover:border-gray-200'} ${ps?'opacity-40':''}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="flex items-center gap-2 min-w-0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;span className="font-mono font-medium text-gray-500 w-16 shrink-0"&gt;{ft12(sl)}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{bk&amp;&amp;&lt;span className="text-gray-600 truncate flex items-center gap-1.5"&gt;&lt;span className={`px-1.5 py-0.5 rounded-md text-xs ${bk.isNewPatient?'bg-amber-100 text-amber-600':'bg-indigo-100 text-indigo-600'}`}&gt;{bk.isNewPatient?'新症':'覆診'}&lt;/span&gt;&lt;span className="font-medium"&gt;{bk.name}&lt;/span&gt;&lt;span className="text-gray-400"&gt;{bk.phone}&lt;/span&gt;{bk.notes&amp;&amp;&lt;span className="text-gray-300 hidden sm:inline"&gt;· {bk.notes}&lt;/span&gt;}&lt;/span&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{olEvt&amp;&amp;!bk&amp;&amp;&lt;span className="text-violet-600 truncate flex items-center gap-1.5"&gt;&lt;span className="px-1.5 py-0.5 rounded-md text-xs bg-violet-100 text-violet-600 flex items-center gap-1"&gt;&lt;CloudI size={10}/&gt; Outlook&lt;/span&gt;&lt;span className="font-medium"&gt;{olEvt.title}&lt;/span&gt;&lt;span className="text-violet-400"&gt;({olEvt.category})&lt;/span&gt;&lt;/span&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{bl&amp;&amp;!bk&amp;&amp;!olEvt&amp;&amp;&lt;span className="text-gray-400"&gt;🚫 已封鎖&lt;/span&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{!bk&amp;&amp;!bl&amp;&amp;!olEvt&amp;&amp;&lt;span className="text-emerald-500"&gt;✅ 可預約&lt;/span&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="flex items-center gap-1 shrink-0 ml-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{bk?(deleteConfirm===`${dk}-${sl}`?(&lt;div className="flex items-center gap-1"&gt;&lt;span className="text-red-500 mr-1"&gt;確定？&lt;/span&gt;&lt;button onClick={()=&gt;cancelAppt(dk,sl)} className="bg-red-500 text-white rounded-lg px-2 py-1"&gt;是&lt;/button&gt;&lt;button onClick={()=&gt;setDeleteConfirm(null)} className="bg-gray-200 text-gray-600 rounded-lg px-2 py-1"&gt;否&lt;/button&gt;&lt;/div&gt;):(&lt;div className="flex items-center gap-1"&gt;&lt;button onClick={()=&gt;{setEditApptModal({dk,sl});setEditApptForm({notes:bk.notes||''});}} className="p-1.5 hover:bg-blue-100 rounded-lg transition"&gt;&lt;EditI size={12} className="text-blue-400"/&gt;&lt;/button&gt;&lt;button onClick={()=&gt;dlICS(dk,sl,'已有預約')} className="p-1.5 hover:bg-indigo-50 rounded-lg transition"&gt;&lt;DownloadI size={12} className="text-indigo-400"/&gt;&lt;/button&gt;&lt;button onClick={()=&gt;setDeleteConfirm(`${dk}-${sl}`)} className="p-1.5 hover:bg-red-50 rounded-lg transition"&gt;&lt;TrashI size={12} className="text-red-400"/&gt;&lt;/button&gt;&lt;/div&gt;)):olEvt?(&lt;div className="flex items-center gap-1"&gt;&lt;button onClick={()=&gt;setShowOutlookDetailModal({dk,sl,evt:olEvt})} className="p-1.5 hover:bg-violet-100 rounded-lg transition"&gt;&lt;EyeI size={12} className="text-violet-400"/&gt;&lt;/button&gt;&lt;button onClick={()=&gt;removeOE(dk,sl)} className="p-1.5 hover:bg-red-50 rounded-lg transition" title="移除此 Outlook 封鎖"&gt;&lt;XI size={12} className="text-red-400"/&gt;&lt;/button&gt;&lt;/div&gt;):(&lt;button onClick={()=&gt;!ps&amp;&amp;toggleBlock(dk,sl)} disabled={ps} className={`px-2.5 py-1 rounded-lg transition text-xs ${bl?'bg-emerald-100 text-emerald-600 hover:bg-emerald-200':'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}&gt;{bl?'解封':'封鎖'}&lt;/button&gt;)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>})}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="flex flex-wrap items-center gap-3 mt-4 text-xs text-gray-400 border-t border-gray-50 pt-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex items-center gap-1"&gt;&lt;div className="w-3 h-3 rounded bg-blue-50 border border-blue-200"/&gt;預約&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex items-center gap-1"&gt;&lt;div className="w-3 h-3 rounded bg-violet-50 border border-violet-200"/&gt;Outlook 行程&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex items-center gap-1"&gt;&lt;div className="w-3 h-3 rounded bg-gray-50 border border-gray-100"/&gt;已封鎖&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex items-center gap-1"&gt;&lt;div className="w-3 h-3 rounded border border-gray-100"/&gt;可預約&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{adminTab==='outlook'&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="space-y-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className={`rounded-2xl border shadow-sm p-6 ${outlookConnected?'bg-gradient-to-br from-violet-50 to-blue-50 border-violet-200':'bg-white border-gray-100'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-start justify-between mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${outlookConnected?'bg-gradient-to-br from-violet-500 to-blue-500 shadow-lg shadow-violet-200':'bg-gray-100'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{outlookConnected?&lt;CloudI size={24} className="text-white"/&gt;:&lt;CloudOffI size={24} className="text-gray-400"/&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div&gt;&lt;h3 className="font-bold text-gray-700"&gt;Outlook Calendar 整合&lt;/h3&gt;&lt;p className="text-xs text-gray-400 mt-0.5"&gt;{outlookConnected?'✅ 已連接至 Microsoft Outlook 行事曆':'尚未連接 Outlook 行事曆'}&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{outlookConnected&amp;&amp;&lt;span className="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs rounded-full font-medium"&gt;已連接&lt;/span&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{!outlookConnected?(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="bg-blue-50 rounded-xl p-4 text-sm text-blue-700 space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="font-medium"&gt;📌 連接 Outlook 行事曆後可以：&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-xs text-blue-600"&gt;• 自動同步您的 Outlook 行程到預約系統&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-xs text-blue-600"&gt;• 有行程的時段會自動顯示為「已有預約」，防止客人重複預約&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-xs text-blue-600"&gt;• 客人在預約網站只會看到「已有預約」，不會洩漏行程內容&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-xs text-blue-600"&gt;• 新預約會自動推送至您的 Outlook 行事曆&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;button onClick={connectOutlook} disabled={outlookConnecting} className="btn-s w-full sm:w-auto bg-gradient-to-r from-violet-500 to-blue-500 text-white py-3 px-8 rounded-xl font-medium text-sm shadow-lg shadow-violet-200 flex items-center justify-center gap-2 disabled:opacity-60"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{outlookConnecting?&lt;&gt;&lt;RefreshI size={16} className="animate-spin"/&gt;正在連接 Microsoft 帳戶...&lt;/&gt;:&lt;&gt;&lt;LinkI size={16}/&gt;連接 Outlook 行事曆&lt;/&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>{outlookConnecting&amp;&amp;&lt;div className="bg-amber-50 rounded-xl p-3 text-xs text-amber-700 flex items-center gap-2"&gt;&lt;RefreshI size={13} className="animate-spin"/&gt;正在透過 Microsoft OAuth 進行身份驗證，請稍候...&lt;/div&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>):(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="grid grid-cols-1 sm:grid-cols-3 gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-white bg-opacity-70 rounded-xl p-4 text-center"&gt;&lt;p className="text-2xl font-bold text-violet-600"&gt;{totalOE}&lt;/p&gt;&lt;p className="text-xs text-gray-400 mt-1"&gt;已同步行程&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-white bg-opacity-70 rounded-xl p-4 text-center"&gt;&lt;p className="text-sm font-medium text-gray-600"&gt;{outlookLastSync?`${outlookLastSync.getHours().toString().padStart(2,'0')}:${outlookLastSync.getMinutes().toString().padStart(2,'0')}`:'--:--'}&lt;/p&gt;&lt;p className="text-xs text-gray-400 mt-1"&gt;上次同步時間&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-white bg-opacity-70 rounded-xl p-4 text-center"&gt;&lt;p className="text-sm font-medium text-gray-600"&gt;{outlookSyncInterval} 分鐘&lt;/p&gt;&lt;p className="text-xs text-gray-400 mt-1"&gt;同步間隔&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex flex-wrap gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onClick={simSync} disabled={outlookSyncing} className="btn-s flex items-center gap-2 text-xs bg-white text-violet-600 border border-violet-200 px-4 py-2.5 rounded-xl hover:bg-violet-50 transition disabled:opacity-60"&gt;&lt;RefreshI size={13} className={outlookSyncing?'animate-spin':''}/&gt;{outlookSyncing?'同步中...':'立即同步'}&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onClick={disconnectOutlook} className="btn-s flex items-center gap-2 text-xs bg-white text-red-500 border border-red-200 px-4 py-2.5 rounded-xl hover:bg-red-50 transition"&gt;&lt;UnlinkI size={13}/&gt;中斷連接&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{outlookConnected&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;h3 className="font-semibold text-gray-700 text-sm mb-4 flex items-center gap-2"&gt;⚙️ 同步設定&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-center justify-between py-3 border-b border-gray-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div&gt;&lt;p className="text-sm text-gray-700 font-medium"&gt;自動同步&lt;/p&gt;&lt;p className="text-xs text-gray-400 mt-0.5"&gt;定期從 Outlook 拉取最新行程&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;button onClick={()=&gt;setOutlookAutoSync(!outlookAutoSync)} className={`relative w-12 h-7 rounded-full transition ${outlookAutoSync?'bg-violet-500':'bg-gray-300'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm toggle-k" style={{transform:`translateX(${outlookAutoSync?20:2}px)`}}/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-center justify-between py-3 border-b border-gray-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div&gt;&lt;p className="text-sm text-gray-700 font-medium"&gt;推送新預約至 Outlook&lt;/p&gt;&lt;p className="text-xs text-gray-400 mt-0.5"&gt;客人成功預約後自動在 Outlook 建立行程&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;button onClick={()=&gt;setOutlookPushEnabled(!outlookPushEnabled)} className={`relative w-12 h-7 rounded-full transition ${outlookPushEnabled?'bg-violet-500':'bg-gray-300'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm toggle-k" style={{transform:`translateX(${outlookPushEnabled?20:2}px)`}}/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-center justify-between py-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div&gt;&lt;p className="text-sm text-gray-700 font-medium"&gt;同步間隔&lt;/p&gt;&lt;p className="text-xs text-gray-400 mt-0.5"&gt;多久從 Outlook 同步一次&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;select value={outlookSyncInterval} onChange={e=&gt;setOutlookSyncInterval(Number(e.target.value))} className="border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-200 transition"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value={5}&gt;每 5 分鐘&lt;/option&gt;&lt;option value={15}&gt;每 15 分鐘&lt;/option&gt;&lt;option value={30}&gt;每 30 分鐘&lt;/option&gt;&lt;option value={60}&gt;每 60 分鐘&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;h3 className="font-semibold text-gray-700 text-sm mb-3 flex items-center gap-2"&gt;🔒 私隱保護&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="bg-violet-50 rounded-xl p-4 space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-start gap-2"&gt;&lt;EyeOffI size={14} className="text-violet-500 mt-0.5 shrink-0"/&gt;&lt;p className="text-xs text-violet-700"&gt;客人在預約網站上&lt;strong&gt;不會&lt;/strong&gt;看到任何 Outlook 行程的詳細內容，所有同步的時段只會顯示為「&lt;strong&gt;已有預約&lt;/strong&gt;」&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-start gap-2"&gt;&lt;ShieldI size={14} className="text-violet-500 mt-0.5 shrink-0"/&gt;&lt;p className="text-xs text-violet-700"&gt;行程標題、分類等資訊僅在管理面板中對管理員可見&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-start gap-2"&gt;&lt;LockI size={14} className="text-violet-500 mt-0.5 shrink-0"/&gt;&lt;p className="text-xs text-violet-700"&gt;系統透過 Microsoft OAuth 2.0 安全認證，不會儲存您的 Microsoft 帳號密碼&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;h3 className="font-semibold text-gray-700 text-sm mb-4 flex items-center gap-2"&gt;📅 近期同步行程預覽&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-2 max-h-64 overflow-y-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{/* 修正#6: 改用 flatMap 避免 nested array */}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{Object.keys(outlookEvents).sort().slice(0,7).flatMap(evtDk=&gt;{const dayEvts=outlookEvents[evtDk];return Object.keys(dayEvts).sort().map(sl=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div key={`${evtDk}-${sl}`} className="flex items-center justify-between p-3 bg-violet-50 rounded-xl border border-violet-100 text-xs"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div className="text-center leading-tight"&gt;&lt;p className="text-violet-600 font-medium"&gt;{fdd(evtDk).slice(5,13)}&lt;/p&gt;&lt;p className="text-violet-400"&gt;{ft12(sl)}&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div&gt;&lt;p className="text-gray-700 font-medium flex items-center gap-1"&gt;&lt;CloudI size={11} className="text-violet-400"/&gt;{dayEvts[sl].title}&lt;/p&gt;&lt;p className="text-gray-400"&gt;分類：{dayEvts[sl].category}&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="flex items-center gap-2"&gt;&lt;span className="bg-pink-100 text-pink-600 px-2 py-0.5 rounded-md text-xs"&gt;客人看到：已有預約&lt;/span&gt;&lt;button onClick={()=&gt;removeOE(evtDk,sl)} className="p-1 hover:bg-red-50 rounded-lg"&gt;&lt;XI size={12} className="text-red-400"/&gt;&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>));})}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{totalOE===0&amp;&amp;&lt;div className="text-center py-8 text-gray-300 text-sm"&gt;&lt;CloudI size={32} className="mx-auto mb-2 text-gray-200"/&gt;尚未有同步的行程&lt;/div&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{adminTab==='faq'&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-center justify-between mb-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3 className="font-semibold text-gray-700 text-sm"&gt;常見問題管理 💡&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={()=&gt;{setEditingFaq(null);setFaqForm({q:'',a:''});setShowFaqModal(true);}} className="btn-s flex items-center gap-1 text-xs bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-3 py-2 rounded-xl shadow-sm"&gt;&lt;PlusI size={13}/&gt;新增問題&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{faqItems.map((f,i)=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div key={f.id} className="flex items-start gap-3 p-4 bg-gray-50 rounded-xl border border-gray-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;span className="text-xs text-gray-300 font-mono mt-0.5"&gt;{i+1}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex-1 min-w-0"&gt;&lt;p className="text-sm font-medium text-gray-700"&gt;{f.q}&lt;/p&gt;&lt;p className="text-xs text-gray-400 mt-1 line-clamp-2"&gt;{f.a}&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex items-center gap-1 shrink-0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onClick={()=&gt;{setEditingFaq(f);setFaqForm({q:f.q,a:f.a});setShowFaqModal(true);}} className="p-1.5 hover:bg-blue-100 rounded-lg transition"&gt;&lt;EditI size={13} className="text-blue-400"/&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onClick={()=&gt;setFaqItems(p=&gt;p.filter(x=&gt;x.id!==f.id))} className="p-1.5 hover:bg-red-50 rounded-lg transition"&gt;&lt;TrashI size={13} className="text-red-400"/&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{faqItems.length===0&amp;&amp;&lt;p className="text-center text-gray-300 py-8 text-sm"&gt;尚未新增問題 📭&lt;/p&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{adminTab==='settings'&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="space-y-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-center justify-between mb-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 className="font-semibold text-gray-700 text-sm flex items-center gap-2"&gt;📢 公告通知&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{!editingNotice&amp;&amp;&lt;button onClick={()=&gt;{setEditingNotice(true);setNoticeForm(notice);}} className="text-xs text-blue-500 hover:text-blue-700 flex items-center gap-1"&gt;&lt;EditI size={12}/&gt;編輯&lt;/button&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{editingNotice?(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;input type="text" value={noticeForm} onChange={e=&gt;setNoticeForm(e.target.value)} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition" placeholder="輸入公告內容（留空則不顯示）"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex gap-2"&gt;&lt;button onClick={()=&gt;{setNotice(noticeForm);setEditingNotice(false);}} className="text-xs bg-blue-500 text-white px-4 py-2 rounded-xl flex items-center gap-1"&gt;&lt;SaveI size={12}/&gt;儲存&lt;/button&gt;&lt;button onClick={()=&gt;setEditingNotice(false)} className="text-xs text-gray-500 px-4 py-2 rounded-xl bg-gray-100"&gt;取消&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>):(&lt;p className="text-sm text-gray-500"&gt;{notice||&lt;span className="text-gray-300"&gt;目前沒有公告&lt;/span&gt;}&lt;/p&gt;)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-center justify-between mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 className="font-semibold text-gray-700 text-sm flex items-center gap-2"&gt;⚙️ 系統設定&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{!editingSettings&amp;&amp;&lt;button onClick={()=&gt;{setEditingSettings(true);setSettingsForm({...clinicSettings});}} className="text-xs text-blue-500 hover:text-blue-700 flex items-center gap-1"&gt;&lt;EditI size={12}/&gt;編輯&lt;/button&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{editingSettings?(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;WhatsApp 通知電話（含區碼）&lt;/label&gt;&lt;input type="text" value={settingsForm.phone} onChange={e=&gt;setSettingsForm(p=&gt;({...p,phone:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;歡迎訊息&lt;/label&gt;&lt;textarea value={settingsForm.welcomeMsg} onChange={e=&gt;setSettingsForm(p=&gt;({...p,welcomeMsg:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition resize-none" rows={3}/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="grid grid-cols-2 gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;營業開始（小時）&lt;/label&gt;&lt;select value={settingsForm.startHour} onChange={e=&gt;setSettingsForm(p=&gt;({...p,startHour:Number(e.target.value)}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition"&gt;{Array.from({length:14},(_,i)=&gt;i+6).map(h=&gt;&lt;option key={h} value={h}&gt;{h}:00&lt;/option&gt;)}&lt;/select&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;營業結束（小時）&lt;/label&gt;&lt;select value={settingsForm.endHour} onChange={e=&gt;setSettingsForm(p=&gt;({...p,endHour:Number(e.target.value)}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition"&gt;{Array.from({length:14},(_,i)=&gt;i+10).map(h=&gt;&lt;option key={h} value={h}&gt;{h}:00&lt;/option&gt;)}&lt;/select&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex gap-2"&gt;&lt;button onClick={saveSettings} className="btn-s text-xs bg-blue-500 text-white px-4 py-2 rounded-xl flex items-center gap-1"&gt;&lt;SaveI size={12}/&gt;儲存&lt;/button&gt;&lt;button onClick={()=&gt;setEditingSettings(false)} className="text-xs text-gray-500 px-4 py-2 rounded-xl bg-gray-100"&gt;取消&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>):(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-3 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex justify-between py-2 border-b border-gray-50"&gt;&lt;span className="text-gray-400"&gt;WhatsApp 電話&lt;/span&gt;&lt;span className="text-gray-700"&gt;{clinicSettings.phone}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex justify-between py-2 border-b border-gray-50"&gt;&lt;span className="text-gray-400"&gt;營業時間&lt;/span&gt;&lt;span className="text-gray-700"&gt;{clinicSettings.startHour}:00 - {clinicSettings.endHour}:00&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="py-2"&gt;&lt;span className="text-gray-400 block mb-1"&gt;歡迎訊息&lt;/span&gt;&lt;span className="text-gray-700 text-xs whitespace-pre-line"&gt;{clinicSettings.welcomeMsg}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 className="font-semibold text-gray-700 text-sm flex items-center gap-2"&gt;🔒 帳號安全&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onClick={()=&gt;{setShowPasswordModal(true);setPasswordForm({current:'',newPw:'',confirm:''});setPasswordError('');setPasswordSuccess(false);}} className="btn-s text-xs text-blue-500 hover:text-blue-700 flex items-center gap-1"&gt;&lt;LockI size={12}/&gt;更改密碼&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div className="min-h-screen bg-gradient-to-br from-blue-50 via-gray-50 to-indigo-50 relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;Deco/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{renderHeader()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{view==='home'&amp;&amp;renderHome()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{view==='login'&amp;&amp;renderLogin()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{view==='booking'&amp;&amp;renderBooking()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{view==='dashboard'&amp;&amp;renderDashboard()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{view==='faq'&amp;&amp;renderFaqPage()}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{showConfirmModal&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="fixed inset-0 bg-black bg-opacity-30 bd-blur flex items-center justify-center z-50 p-4" onClick={()=&gt;setShowConfirmModal(false)}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="scale-in bg-white rounded-3xl p-7 max-w-sm w-full shadow-2xl" onClick={e=&gt;e.stopPropagation()}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="text-center mb-5"&gt;&lt;div className="text-4xl mb-3"&gt;📋&lt;/div&gt;&lt;h3 className="text-lg font-bold text-gray-700"&gt;確認預約資料&lt;/h3&gt;&lt;p className="text-xs text-gray-400 mt-1"&gt;請仔細核對以下資訊&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-4 space-y-2.5 mb-5 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{[['姓名',bookingForm.name],['電話',bookingForm.phone],['類型',bookingForm.isNewPatient?'🆕 新症':'🔄 覆診'],['日期',fdd(fdk(selectedDate))],['時間',ft12(selectedSlot)],...(bookingForm.notes?[['備註',bookingForm.notes]]:[])].map(([k,v])=&gt;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div key={k} className="flex justify-between"&gt;&lt;span className="text-gray-400"&gt;{k}&lt;/span&gt;&lt;span className="text-gray-700 font-medium text-right"&gt;{v}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={()=&gt;setShowConfirmModal(false)} className="flex-1 py-2.5 border border-gray-200 text-gray-500 rounded-xl hover:bg-gray-50 transition text-sm"&gt;返回修改&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={confirmBooking} className="btn-s flex-1 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-medium shadow-lg shadow-blue-200"&gt;確定預約 ✨&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{/* 修正#3: 成功 modal 加入 WhatsApp 連結按鈕，取代被攔截嘅 popup */}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{showSuccessModal&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="fixed inset-0 bg-black bg-opacity-30 bd-blur flex items-center justify-center z-50 p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="scale-in bg-white rounded-3xl p-7 max-w-sm w-full shadow-2xl text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="pop-rotate text-5xl mb-4"&gt;🎉&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 className="text-lg font-bold text-gray-700 mb-1"&gt;預約成功！&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-xs text-gray-400 mb-2"&gt;行事曆檔案 (.ics) 已自動下載，可匯入 Outlook 📆&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-xs text-gray-400 mb-4"&gt;請點擊以下按鈕透過 WhatsApp 發送確認訊息 💬&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="space-y-2 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{waLinks.customer&amp;&amp;&lt;a href={waLinks.customer} target="_blank" rel="noopener noreferrer" className="btn-s w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition"&gt;📱 發送確認訊息給客人&lt;/a&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{waLinks.admin&amp;&amp;&lt;a href={waLinks.admin} target="_blank" rel="noopener noreferrer" className="btn-s w-full py-2.5 bg-violet-500 hover:bg-violet-600 text-white rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition"&gt;📋 發送通知給治療師&lt;/a&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onClick={resetBooking} className="btn-s w-full py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-medium shadow-lg shadow-blue-200"&gt;返回首頁 🏠&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{showPasswordModal&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="fixed inset-0 bg-black bg-opacity-30 bd-blur flex items-center justify-center z-50 p-4" onClick={()=&gt;setShowPasswordModal(false)}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="scale-in bg-white rounded-3xl p-7 max-w-sm w-full shadow-2xl" onClick={e=&gt;e.stopPropagation()}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{passwordSuccess?(&lt;div className="text-center py-4"&gt;&lt;div className="pop-in text-5xl mb-4"&gt;✅&lt;/div&gt;&lt;h3 className="text-lg font-bold text-gray-700"&gt;密碼已更新！&lt;/h3&gt;&lt;/div&gt;):(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="text-center mb-5"&gt;&lt;div className="text-4xl mb-3"&gt;🔐&lt;/div&gt;&lt;h3 className="text-lg font-bold text-gray-700"&gt;更改密碼&lt;/h3&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;原密碼&lt;/label&gt;&lt;input type="password" value={passwordForm.current} onChange={e=&gt;setPasswordForm(p=&gt;({...p,current:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition" placeholder="請輸入原密碼"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;新密碼&lt;/label&gt;&lt;input type="password" value={passwordForm.newPw} onChange={e=&gt;setPasswordForm(p=&gt;({...p,newPw:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition" placeholder="請輸入新密碼（至少4個字元）"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;確認新密碼&lt;/label&gt;&lt;input type="password" value={passwordForm.confirm} onChange={e=&gt;setPasswordForm(p=&gt;({...p,confirm:e.target.value}))} onKeyDown={e=&gt;e.key==='Enter'&amp;&amp;handlePwChange()} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition" placeholder="請再次輸入新密碼"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>{passwordError&amp;&amp;&lt;p className="text-red-500 text-xs"&gt;{passwordError}&lt;/p&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onClick={()=&gt;setShowPasswordModal(false)} className="flex-1 py-2.5 border border-gray-200 text-gray-500 rounded-xl hover:bg-gray-50 transition text-sm"&gt;取消&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onClick={handlePwChange} className="btn-s flex-1 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-medium shadow-lg shadow-blue-200"&gt;確認更改&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{showFaqModal&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="fixed inset-0 bg-black bg-opacity-30 bd-blur flex items-center justify-center z-50 p-4" onClick={()=&gt;setShowFaqModal(false)}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="scale-in bg-white rounded-3xl p-7 max-w-md w-full shadow-2xl" onClick={e=&gt;e.stopPropagation()}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-center justify-between mb-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3 className="text-lg font-bold text-gray-700"&gt;{editingFaq?'編輯問題 ✏️':'新增問題 ➕'}&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={()=&gt;setShowFaqModal(false)} className="p-1.5 hover:bg-gray-100 rounded-lg"&gt;&lt;XI size={16} className="text-gray-400"/&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;問題&lt;/label&gt;&lt;input type="text" value={faqForm.q} onChange={e=&gt;setFaqForm(p=&gt;({...p,q:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition" placeholder="輸入問題"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div&gt;&lt;label className="text-xs text-gray-500 mb-1 block"&gt;答案&lt;/label&gt;&lt;textarea value={faqForm.a} onChange={e=&gt;setFaqForm(p=&gt;({...p,a:e.target.value}))} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition resize-none" rows={4} placeholder="輸入答案"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onClick={()=&gt;setShowFaqModal(false)} className="flex-1 py-2.5 border border-gray-200 text-gray-500 rounded-xl hover:bg-gray-50 transition text-sm"&gt;取消&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onClick={saveFaq} className="btn-s flex-1 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-medium shadow-lg shadow-blue-200"&gt;{editingFaq?'儲存修改':'新增'}&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{editApptModal&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="fixed inset-0 bg-black bg-opacity-30 bd-blur flex items-center justify-center z-50 p-4" onClick={()=&gt;setEditApptModal(null)}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="scale-in bg-white rounded-3xl p-7 max-w-sm w-full shadow-2xl" onClick={e=&gt;e.stopPropagation()}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 className="text-lg font-bold text-gray-700 mb-4"&gt;編輯預約備註 ✏️&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{appointments[editApptModal.dk]?.[editApptModal.sl]&amp;&amp;&lt;div className="bg-gray-50 rounded-xl p-3 mb-4 text-xs text-gray-500"&gt;&lt;p&gt;👤 {appointments[editApptModal.dk][editApptModal.sl].name}&lt;/p&gt;&lt;p&gt;📞 {appointments[editApptModal.dk][editApptModal.sl].phone}&lt;/p&gt;&lt;/div&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;textarea value={editApptForm.notes} onChange={e=&gt;setEditApptForm({notes:e.target.value})} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 transition resize-none mb-4" rows={3} placeholder="編輯備註"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={()=&gt;setEditApptModal(null)} className="flex-1 py-2.5 border border-gray-200 text-gray-500 rounded-xl hover:bg-gray-50 transition text-sm"&gt;取消&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={saveApptEdit} className="btn-s flex-1 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-medium shadow-lg shadow-blue-200"&gt;儲存&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{showOutlookDetailModal&amp;&amp;(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="fixed inset-0 bg-black bg-opacity-30 bd-blur flex items-center justify-center z-50 p-4" onClick={()=&gt;setShowOutlookDetailModal(null)}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="scale-in bg-white rounded-3xl p-7 max-w-sm w-full shadow-2xl" onClick={e=&gt;e.stopPropagation()}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="text-center mb-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="w-14 h-14 bg-gradient-to-br from-violet-500 to-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg shadow-violet-200"&gt;&lt;CloudI size={28} className="text-white"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3 className="text-lg font-bold text-gray-700"&gt;Outlook 行程詳情&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;p className="text-xs text-gray-400 mt-1"&gt;此行程由 Outlook 同步而來&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-violet-50 rounded-2xl p-4 space-y-2.5 mb-5 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex justify-between"&gt;&lt;span className="text-gray-400"&gt;標題&lt;/span&gt;&lt;span className="text-gray-700 font-medium"&gt;{showOutlookDetailModal.evt.title}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex justify-between"&gt;&lt;span className="text-gray-400"&gt;分類&lt;/span&gt;&lt;span className="text-gray-700"&gt;{showOutlookDetailModal.evt.category}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex justify-between"&gt;&lt;span className="text-gray-400"&gt;日期&lt;/span&gt;&lt;span className="text-gray-700"&gt;{fdd(showOutlookDetailModal.dk)}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex justify-between"&gt;&lt;span className="text-gray-400"&gt;時間&lt;/span&gt;&lt;span className="text-gray-700"&gt;{ft12(showOutlookDetailModal.sl)}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex justify-between"&gt;&lt;span className="text-gray-400"&gt;來源&lt;/span&gt;&lt;span className="text-violet-600 font-medium"&gt;Microsoft Outlook&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-pink-50 rounded-xl p-3 mb-5 text-xs text-pink-700 flex items-center gap-2"&gt;&lt;EyeOffI size={13} className="shrink-0"/&gt;客人在預約網站上只會看到「已有預約」&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={()=&gt;setShowOutlookDetailModal(null)} className="flex-1 py-2.5 border border-gray-200 text-gray-500 rounded-xl hover:bg-gray-50 transition text-sm"&gt;關閉&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button onClick={()=&gt;{removeOE(showOutlookDetailModal.dk,showOutlookDetailModal.sl);setShowOutlookDetailModal(null);}} className="btn-s flex-1 py-2.5 bg-red-500 text-white rounded-xl text-sm font-medium"&gt;移除封鎖&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;footer className="text-center py-6 text-xs text-gray-300 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="flex items-center justify-center gap-1 mb-1"&gt;&lt;HeartI size={10} className="text-pink-300"/&gt;&lt;span&gt;Betty Ip 物理治療預約系統&lt;/span&gt;&lt;HeartI size={10} className="text-pink-300"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span&gt;© 2026 All rights reserved ✨&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/footer&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">ReactDOM.createRoot(document.getElementById('root')).render(&lt;App/&gt;);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
